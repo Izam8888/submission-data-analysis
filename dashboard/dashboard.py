@@ -208,7 +208,7 @@ with col1:
         width = bar.get_width()
 
         ax.text(
-            width + 100,
+            width + category_sales.max() * 0.02,
             bar.get_y() + bar.get_height()/2,
             f"{int(width):,}",
             va="center",
@@ -217,8 +217,7 @@ with col1:
 
     fig.tight_layout()
 
-    st.pyplot(fig)
-
+    st.pyplot(fig, use_container_width=True)
 
 # ======================================================
 # Payment Method Distribution
@@ -247,7 +246,7 @@ with col2:
         width = bar.get_width()
 
         ax.text(
-            width + 500,
+            width + payment_type.max() * 0.02,
             bar.get_y() + bar.get_height()/2,
             f"{int(width):,}",
             va="center",
@@ -256,7 +255,7 @@ with col2:
 
     fig.tight_layout()
 
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 
 
@@ -344,7 +343,7 @@ with col1:
 
     fig.tight_layout()
 
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 
 # ======================================================
@@ -391,7 +390,7 @@ with col2:
 
     fig.tight_layout()
 
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 
 # ======================================================
@@ -425,7 +424,7 @@ with col3:
 
     fig.tight_layout()
 
-    st.pyplot(fig)
+    st.pyplot(fig, use_container_width=True)
 
 # ======================================================
 # Key Insights
