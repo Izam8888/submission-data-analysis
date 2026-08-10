@@ -19,11 +19,13 @@ python -m venv venv
 Aktifkan environment:
 
 **Windows**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **macOS/Linux**
+
 ```bash
 source venv/bin/activate
 ```
@@ -38,4 +40,21 @@ pip install -r requirements.txt
 
 ```bash
 streamlit run dashboard/dashboard.py
+```
+
+## Project Structure
+
+```text
+submission/
+├── dashboard/
+│   └── dashboard.py
+├── data/
+│   ├── customers_dataset.csv
+│   ├── orders_dataset.csv
+│   ├── order_items_dataset.csv
+│   ├── order_payments_dataset.csv
+│   ├── products_dataset.csv
+│   └── product_category_name_translation.csv
+├── requirements.txt
+└── README.md
 ```

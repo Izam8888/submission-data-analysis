@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+import os
 
 # ======================================================
 # Page Configuration
@@ -23,12 +24,35 @@ st.markdown(
 @st.cache_data
 def load_data():
 
-    customers_df = pd.read_csv("data/customers_dataset.csv")
-    orders_df = pd.read_csv("data/orders_dataset.csv")
-    order_items_df = pd.read_csv("data/order_items_dataset.csv")
-    order_payments_df = pd.read_csv("data/order_payments_dataset.csv")
-    products_df = pd.read_csv("data/products_dataset.csv")
-    product_category_df = pd.read_csv("data/product_category_name_translation.csv")
+    BASE_DIR = os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    )
+
+    DATA_DIR = os.path.join(BASE_DIR, "data")
+
+    customers_df = pd.read_csv(
+        os.path.join(DATA_DIR, "customers_dataset.csv")
+    )
+
+    orders_df = pd.read_csv(
+        os.path.join(DATA_DIR, "orders_dataset.csv")
+    )
+
+    order_items_df = pd.read_csv(
+        os.path.join(DATA_DIR, "order_items_dataset.csv")
+    )
+
+    order_payments_df = pd.read_csv(
+        os.path.join(DATA_DIR, "order_payments_dataset.csv")
+    )
+
+    products_df = pd.read_csv(
+        os.path.join(DATA_DIR, "products_dataset.csv")
+    )
+
+    product_category_df = pd.read_csv(
+        os.path.join(DATA_DIR, "product_category_name_translation.csv")
+    )
 
     return (
         customers_df,
